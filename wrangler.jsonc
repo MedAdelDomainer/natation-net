@@ -2,12 +2,20 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // Doit rester identique au nom du Worker dans le tableau de bord Cloudflare.
   "name": "natation-net",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
+  "routes": [
+    { "pattern": "natation.net", "custom_domain": true },
+    { "pattern": "www.natation.net", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "force-trailing-slash"
+    "html_handling": "force-trailing-slash",
+    // Les photos et fichiers techniques sont servis directement, sans passer par le script.
+    "run_worker_first": ["/*", "!/photos/*", "!/_astro/*"]
   }
 }
