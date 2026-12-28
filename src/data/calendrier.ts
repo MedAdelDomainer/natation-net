@@ -1,6 +1,7 @@
 export interface Rendezvous { debut: string; fin: string; nom: string; lieu: string; type: string }
 /** Dates relevées dans les documents de la FFN et de World Aquatics (décembre 2026). */
 export const calendrier: Rendezvous[] = [
+  { debut: '2027-03-19', fin: '2027-03-21', nom: 'Giant Open, avec la 3 Nations Cup le 21 mars', lieu: 'Saint-Denis', type: 'France' },
   { debut: '2027-04-27', fin: '2027-05-02', nom: 'Championnats de France U18', lieu: 'Lieu à confirmer', type: 'France' },
   { debut: '2027-05-29', fin: '2027-06-03', nom: 'Championnats de France Élite (bassin de 50 m)', lieu: 'Dunkerque', type: 'France' },
   { debut: '2027-06-16', fin: '2027-06-18', nom: "Championnats d'Europe U23", lieu: 'Istanbul, Turquie', type: 'International' },
