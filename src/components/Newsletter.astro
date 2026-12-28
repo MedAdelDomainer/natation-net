@@ -1,0 +1,21 @@
+---
+import { SITE } from '../config';
+---
+<section class="newsletter" id="newsletter">
+  <div class="container newsletter-in">
+    <div>
+      <h2>La lettre des nageurs</h2>
+      <p>Les nouveaux guides, les grands rendez-vous et nos articles, par e-mail. Gratuit, et vous pouvez vous désinscrire à tout moment.</p>
+    </div>
+    <form class="js-form" action="https://api.web3forms.com/submit" method="POST" data-ok="Merci, votre inscription est bien enregistrée.">
+      <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+      <input type="hidden" name="subject" value="[Natation.net] Inscription newsletter" />
+      <input type="hidden" name="from_name" value="Natation.net" />
+      <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label for="nl-email">Votre adresse e-mail</label>
+      <div class="ligne"><input id="nl-email" type="email" name="email" required autocomplete="email" placeholder="prenom@exemple.fr" /><button class="btn" type="submit">M'inscrire</button></div>
+      <label class="accord"><input type="checkbox" name="consentement" value="oui" required /> <span>J'accepte de recevoir la newsletter de Natation.net. Voir la <a href="/confidentialite/">politique de confidentialité</a>.</span></label>
+      <p class="retour" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

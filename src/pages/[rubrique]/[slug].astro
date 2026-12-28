@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Carte from '../../components/Carte.astro';
+import { SITE, RUBRIQUES, DISCLOSURE, amazonSearch, photo, dateFr, type Rubrique } from '../../config';
+
+export async function getStaticPaths() {
+  const all = (await Promise.all((Object.keys(RUBRIQUES) as Rubrique[]).map((r) => getCollection(r)))).flat();
+  return all.map((entry) => {
+    const autres = all.filter((e) => e.id !== entry.id);
+    const proches = [
+      ...autres.filter((e) => e.collection === entry.collection),
+      ...autres.filter((e) => e.collection !== entry.collection),
+    ].sort((a, b) => Number(b.collection === entry.collection) - Number(a.collection === entry.collection) || a.data.ordre - b.data.ordre);
+    return { params: { rubrique: entry.collection, slug: entry.id }, props: { entry, proches: proches.slice(0, 3) } };
+  });
+}
+const { entry, proches } = Astro.props;
+const { data } = entry;
+const r = entry.collection as Rubrique;
+const { Content, headings } = await render(entry);
+const url = `${SITE.url}/${r}/${entry.id}/`;
+const maj = data.updated ?? data.date;
+const h2 = headings.filter((h) => h.depth === 2);
+const p = photo(data.photo);
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': r === 'actualites' ? 'NewsArticle' : 'Article',
+    headline: data.title, description: data.description, image: [p.og], inLanguage: 'fr-FR',
+    datePublished: data.date.toISOString(), dateModified: maj.toISOString(), mainEntityOfPage: url,
+    author: { '@type': 'Person', name: SITE.editor, url: `${SITE.url}/a-propos/` },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: RUBRIQUES[r].name, item: `${SITE.url}/${r}/` },
+      { '@type': 'ListItem', position: 3, name: data.short },
+    ],
+  },
+];
+---
+<Base title={data.title} description={data.description} schema={schema} image={data.photo} type="article">
+  <article class="container article">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> <span>›</span> <a href={`/${r}/`}>{RUBRIQUES[r].name}</a> <span>›</span> {data.short}</nav>
+    <header>
+      <h1>{data.title}</h1>
+      <p class="chapo">{data.description}</p>
+      <p class="meta">Par <a href="/a-propos/">{SITE.editor}</a>, {data.updated ? 'mis à jour le' : 'publié le'} <time datetime={maj.toISOString().slice(0, 10)}>{dateFr(maj)}</time></p>
+      {data.sponsorise && <p class="encart"><strong>Article sponsorisé.</strong> Ce contenu a été réalisé dans le cadre d'un partenariat rémunéré.</p>}
+      {data.produits.length > 0 && <p class="avis-aff">Cet article contient des liens d'affiliation. {DISCLOSURE}</p>}
+    </header>
+    <figure><Photo name={data.photo} eager sizes="(min-width: 1100px) 1060px, 100vw" /><figcaption>Photo d'illustration : <a href={p.credit} rel="noopener">Pexels</a></figcaption></figure>
+    <div class="colonnes">
+      <div class="prose">
+        <Content />
+        {data.produits.length > 0 && (
+          <section class="produits">
+            <h2 id="ou-acheter">Où trouver ce matériel</h2>
+            <ul>{data.produits.map((x) => (
+              <li><div><strong>{x.nom}</strong><span>{x.note}</span></div>
+                <a class="btn btn-ligne" href={amazonSearch(x.recherche)} target="_blank" rel="sponsored nofollow noopener" aria-label={`${x.nom} : voir sur Amazon (nouvel onglet)`}>Voir sur Amazon</a></li>
+            ))}</ul>
+          </section>
+        )}
+        {data.sources.length > 0 && (
+          <section class="sources"><h2 id="sources">Sources</h2><ul>{data.sources.map((s) => <li><a href={s.url} rel="noopener">{s.nom}</a></li>)}</ul></section>
+        )}
+      </div>
+      {h2.length > 2 && <aside class="sommaire"><p>Dans cet article</p><ol>{h2.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></aside>}
+    </div>
+  </article>
+  <section class="container suite"><h2>À lire ensuite</h2><div class="grille">{proches.map((e) => <Carte entry={e} />)}</div></section>
+</Base>

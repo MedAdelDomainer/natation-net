@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../config';
+---
+<Page title="Politique de confidentialité" description="Données collectées par Natation.net, newsletter, formulaires, cookies et droits RGPD.">
+  <p>Dernière mise à jour : {SITE.lastUpdate}.</p>
+  <h2>Newsletter</h2>
+  <p>Si vous vous inscrivez, nous conservons votre adresse e-mail pour vous envoyer nos publications, sur la base de votre consentement. Pour vous désinscrire, écrivez à <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : votre adresse est alors supprimée.</p>
+  <h2>Formulaire de contact</h2>
+  <p>Votre nom, votre adresse et votre message servent uniquement à vous répondre. Ils sont conservés 12 mois au maximum.</p>
+  <h2>Prestataires</h2>
+  <ul>
+    <li><strong>Web3Forms</strong> achemine les formulaires jusqu'à notre messagerie.</li>
+    <li><strong>Google (Gmail)</strong> héberge notre messagerie.</li>
+    <li><strong>Cloudflare</strong> héberge le site et traite des données techniques, comme l'adresse IP, pour l'afficher et le protéger.</li>
+    <li><strong>Pexels</strong> peut fournir directement certaines photos ; votre navigateur lui transmet alors votre adresse IP.</li>
+  </ul>
+  <p>Certains de ces prestataires peuvent traiter des données hors de l'Union européenne.</p>
+  <h2>Cookies</h2>
+  <p>Natation.net ne dépose pas de cookie publicitaire ou de suivi. En cliquant vers Amazon.fr, vous quittez le site et la politique d'Amazon s'applique.</p>
+  <h2>Vos droits</h2>
+  <p>Vous pouvez demander l'accès, la rectification ou l'effacement de vos données, ou vous opposer à leur usage, en écrivant à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Vous pouvez aussi saisir la <a href="https://www.cnil.fr" rel="noopener">CNIL</a>.</p>
+</Page>

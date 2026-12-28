@@ -1,0 +1,13 @@
+---
+import Photo from './Photo.astro';
+import { RUBRIQUES, dateFr, type Rubrique } from '../config';
+interface Props { entry: any; niveau?: 'h2' | 'h3' }
+const { entry, niveau: H = 'h3' } = Astro.props;
+const r = entry.collection as Rubrique;
+---
+<article class="carte">
+  <div class="carte-photo"><Photo name={entry.data.photo} /></div>
+  <H><a href={`/${r}/${entry.id}/`}>{entry.data.title}</a></H>
+  <p>{entry.data.description}</p>
+  <p class="meta">{RUBRIQUES[r].name}{r === 'actualites' && `, ${dateFr(entry.data.date)}`}{entry.data.sponsorise && ', article sponsorisé'}</p>
+</article>

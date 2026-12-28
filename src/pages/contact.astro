@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../config';
+---
+<Page title="Contact et partenariats" description="Contacter Natation.net : question, correction, club, événement ou proposition de partenariat.">
+  <p>Une question, une erreur à signaler, un événement de club à annoncer ou une proposition de partenariat ? Écrivez-nous avec ce formulaire ou à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <form class="js-form formulaire" action="https://api.web3forms.com/submit" method="POST" data-ok="Merci, votre message est bien envoyé.">
+    <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+    <input type="hidden" name="subject" value="[Natation.net] Message du site" />
+    <input type="hidden" name="from_name" value="Natation.net" />
+    <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <label for="c-nom">Nom</label><input id="c-nom" name="name" required autocomplete="name" />
+    <label for="c-email">Adresse e-mail</label><input id="c-email" type="email" name="email" required autocomplete="email" />
+    <label for="c-objet">Objet</label>
+    <select id="c-objet" name="objet"><option>Question ou correction</option><option>Partenariat ou publicité</option><option>Club ou événement</option><option>Nom de domaine</option></select>
+    <label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="7" required></textarea>
+    <button class="btn" type="submit">Envoyer le message</button>
+    <p class="retour" role="status" aria-live="polite"></p>
+  </form>
+  <h2>Partenariats</h2>
+  <p>Nous étudions les propositions des clubs, organisateurs, marques et services liés à la natation. Un contenu rémunéré est toujours signalé comme tel aux lecteurs.</p>
+  <h2>Commandes Amazon</h2>
+  <p>Natation.net ne vend aucun produit. Pour une commande, une livraison ou un retour, contactez le vendeur depuis votre compte Amazon.</p>
+</Page>

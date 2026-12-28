@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+import { calendrier, plage } from '../data/calendrier';
+const schema = calendrier.filter((c) => !c.lieu.startsWith('Lieu')).map((c) => ({
+  '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${c.nom} 2027`, startDate: c.debut, endDate: c.fin, sport: 'Natation',
+  location: { '@type': 'Place', name: c.lieu, address: c.lieu }, url: `${SITE.url}/calendrier/`,
+}));
+---
+<Base title="Calendrier natation 2027 : dates des championnats" description="Championnats de France à Dunkerque, Mondiaux de Budapest, Europe juniors : les grandes dates de la natation en 2027." schema={schema}>
+  <div class="bandeau"><div class="container"><h1>Calendrier de la natation 2027</h1><p>Les principaux rendez-vous français et internationaux. Dates relevées en décembre 2026, susceptibles d'évoluer.</p></div></div>
+  <div class="container texte">
+    <div class="tableau"><table>
+      <thead><tr><th>Dates 2027</th><th>Compétition</th><th>Lieu</th></tr></thead>
+      <tbody>{calendrier.map((c) => <tr><td>{plage(c)}</td><td><strong>{c.nom}</strong></td><td>{c.lieu}</td></tr>)}</tbody>
+    </table></div>
+    <div class="prose">
+      <h2>Les deux dates à retenir</h2>
+      <p>Les <strong>championnats de France Élite de Dunkerque</strong> servent de qualification pour les <strong>championnats du monde de Budapest</strong>. Tout se joue donc fin mai et début juin pour les nageurs français. Voir notre article sur <a href="/actualites/mondiaux-budapest-2027-dates-qualification/">les Mondiaux de Budapest</a>.</p>
+      <h2>Où vérifier une date</h2>
+      <p>Avant de réserver un déplacement, consultez les pages officielles : <a href="https://www.ffnatation.fr/criteres-de-selection" rel="noopener">Fédération française de natation</a> et <a href="https://www.worldaquatics.com" rel="noopener">World Aquatics</a>. Pour une compétition régionale, le calendrier est publié par la ligue ou le comité de votre club.</p>
+    </div>
+  </div>
+</Base>

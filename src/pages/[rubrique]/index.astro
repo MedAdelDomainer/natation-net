@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Carte from '../../components/Carte.astro';
+import { RUBRIQUES, type Rubrique } from '../../config';
+export function getStaticPaths() {
+  return Object.keys(RUBRIQUES).map((rubrique) => ({ params: { rubrique } }));
+}
+const r = Astro.params.rubrique as Rubrique;
+const info = RUBRIQUES[r];
+const items = (await getCollection(r)).sort((a, b) => (r === 'actualites' ? +b.data.date - +a.data.date : 0) || a.data.ordre - b.data.ordre);
+---
+<Base title={info.title} description={info.description}>
+  <div class="bandeau"><div class="container"><h1>{info.title}</h1><p>{info.intro}</p></div></div>
+  <div class="container suite"><div class="grille">{items.map((e) => <Carte entry={e} niveau="h2" />)}</div></div>
+</Base>

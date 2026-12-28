@@ -1,0 +1,91 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/instrument-sans';
+import '../styles/global.css';
+import Newsletter from '../components/Newsletter.astro';
+import { SITE, DISCLOSURE, RUBRIQUES, photo, type PhotoName } from '../config';
+interface Props { title: string; description?: string; schema?: object[]; noindex?: boolean; image?: PhotoName; type?: string; newsletter?: boolean }
+const { title, description = SITE.description, schema = [], noindex = false, image = 'lignes', type = 'website', newsletter = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = title.includes('Natation.net') || title.length > 50 ? title : `${title} | Natation.net`;
+const nav = [...Object.entries(RUBRIQUES).map(([k, v]) => [`/${k}/`, v.name]), ['/calendrier/', 'Calendrier']];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Natation.net" href="/rss.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Natation.net" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={photo(image).og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#062b45" />
+    {schema.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="evite" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <div class="container">
+        <a href="/" class="logo" aria-label="Natation.net, accueil">
+          <svg width="34" height="24" viewBox="0 0 34 24" fill="none" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M2 8c5-6 10-6 15 0s10 6 15 0" stroke="#fff"/><path d="M2 18c5-6 10-6 15 0s10 6 15 0" stroke="#ff7a59"/></svg>
+          <span>natation<b>.net</b></span>
+        </a>
+        <nav aria-label="Navigation principale">
+          {nav.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="contenu"><slot /></main>
+    {newsletter && <Newsletter />}
+    <footer class="pied">
+      <div class="container pied-grille">
+        <div>
+          <p class="logo"><span>natation<b>.net</b></span></p>
+          <p>Site indépendant d'information sur la natation. Il n'est lié ni à la Fédération française de natation ni à World Aquatics.</p>
+        </div>
+        <div><h2>Rubriques</h2><ul>{nav.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></div>
+        <div><h2>Le site</h2><ul>
+          <li><a href="/a-propos/">Présentation et méthode</a></li>
+          <li><a href="/contact/">Contact et partenariats</a></li>
+          <li><a href="/newsletter/">Newsletter</a></li>
+          <li><a href="/rss.xml">Flux RSS</a></li>
+        </ul></div>
+        <div><h2>Informations</h2><ul>
+          <li><a href="/mentions-legales/">Mentions légales</a></li>
+          <li><a href="/confidentialite/">Confidentialité</a></li>
+          <li><a href="/affiliation/">Affiliation</a></li>
+          <li><a href="/acquerir-ce-domaine/">Acquérir ce domaine</a></li>
+        </ul></div>
+      </div>
+      <div class="container pied-bas"><p>© {new Date().getFullYear()} Natation.net. {DISCLOSURE}</p></div>
+    </footer>
+    <script>
+      document.querySelectorAll<HTMLFormElement>('.js-form').forEach((f) => {
+        f.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const msg = f.querySelector<HTMLElement>('.retour')!;
+          const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
+          btn.disabled = true; msg.textContent = 'Envoi en cours…';
+          try {
+            const r = await fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
+            if (!r.ok) throw new Error();
+            f.reset(); msg.textContent = f.dataset.ok ?? 'Merci, votre message est envoyé.';
+          } catch {
+            msg.textContent = "L'envoi n'a pas abouti. Réessayez, ou écrivez à contact@natation.net.";
+          }
+          btn.disabled = false;
+        });
+      });
+    </script>
+  </body>
+</html>

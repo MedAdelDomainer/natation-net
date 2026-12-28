@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import { SITE } from '../config';
+---
+<Page title="Mentions légales" description="Éditeur, hébergeur, propriété intellectuelle et responsabilité du site Natation.net.">
+  <h2>Éditeur</h2>
+  <p>Le site Natation.net est édité par {SITE.editor}, à titre individuel.<br />Directeur de la publication : {SITE.editor}<br />Contact : <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  <h2>Hébergement</h2>
+  <p>Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis. <a href="https://www.cloudflare.com" rel="noopener">www.cloudflare.com</a></p>
+  <h2>Indépendance</h2>
+  <p>Natation.net n'est affilié ni à la Fédération française de natation, ni à World Aquatics, ni aux marques et athlètes cités. Les noms et marques appartiennent à leurs propriétaires.</p>
+  <h2>Propriété intellectuelle</h2>
+  <p>Les textes et éléments graphiques du site appartiennent à l'éditeur, sauf mention contraire. Les photos proviennent de Pexels et restent soumises à la licence de ce service.</p>
+  <h2>Responsabilité</h2>
+  <p>Les informations sont données à titre indicatif. Elles ne remplacent ni l'enseignement d'un maître-nageur, ni l'avis d'un médecin, ni le règlement de votre piscine ou de votre compétition.</p>
+</Page>

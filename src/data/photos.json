@@ -1,0 +1,14 @@
+{
+  "crawl": { "id": 31827769, "alt": "Nageuse en crawl qui respire sur le côté dans une ligne d'eau", "pos": "50% 50%" },
+  "lignes": { "id": 19073612, "alt": "Lignes d'eau bleues et blanches dans un grand bassin", "pos": "50% 50%" },
+  "lunettes": { "id": 6015242, "alt": "Nageuse qui ajuste ses lunettes derrière une ligne d'eau", "pos": "50% 60%" },
+  "dos": { "id": 33984218, "alt": "Nageuse sur le dos le long d'une ligne d'eau", "pos": "50% 60%" },
+  "papillon": { "id": 30191403, "alt": "Nageuse en papillon pendant une course", "pos": "55% 50%" },
+  "brasse": { "id": 39105538, "alt": "Nageur en brasse au moment de la respiration", "pos": "50% 40%" },
+  "depart": { "id": 31821296, "alt": "Plongeon de départ d'une course de natation", "pos": "50% 50%" },
+  "cours": { "id": 40719514, "alt": "Cours de natation avec des planches au bord du bassin", "pos": "50% 65%" },
+  "neoprene": { "id": 31238510, "alt": "Nageurs en combinaison qui entrent dans la mer", "pos": "50% 50%" },
+  "montre": { "id": 36080208, "alt": "Bras d'un nageur de crawl portant une montre étanche", "pos": "50% 50%" },
+  "eaulibre": { "id": 19748911, "alt": "Nageur en eau libre au soleil couchant", "pos": "50% 72%" },
+  "pause": { "id": 38642623, "alt": "Nageur accoudé au bord du bassin, lunettes sur le bonnet", "pos": "50% 40%" }
+}

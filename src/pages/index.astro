@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Carte from '../components/Carte.astro';
+import { SITE, dateFr } from '../config';
+import { calendrier, plage } from '../data/calendrier';
+const actus = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date || a.data.ordre - b.data.ordre);
+const guides = (await getCollection('guides')).sort((a, b) => a.data.ordre - b.data.ordre).slice(0, 6);
+const equip = (await getCollection('equipement')).sort((a, b) => a.data.ordre - b.data.ordre).slice(0, 3);
+const [une, ...suite] = actus;
+const today = new Date().toISOString().slice(0, 10);
+const dates = calendrier.filter((c) => c.fin >= today).slice(0, 4);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, inLanguage: 'fr-FR' },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: `${SITE.url}/favicon.svg`, email: SITE.email },
+];
+---
+<Base title="Natation.net : actualité, guides et équipement pour nageurs" schema={schema}>
+  <section class="hero">
+    <Photo name="lignes" eager sizes="100vw" />
+    <div class="container">
+      <h1>La natation, du bassin à la mer</h1>
+      <p>L'actualité des bassins, des guides pour apprendre et progresser, et des conseils pour bien s'équiper.</p>
+      <p class="actions"><a class="btn" href="/guides/">Progresser</a> <a class="btn btn-clair" href="/actualites/">Lire l'actualité</a></p>
+    </div>
+  </section>
+
+  <section class="container bloc">
+    <div class="titre"><h2>À la une</h2><a href="/actualites/">Toute l'actualité</a></div>
+    <div class="une">
+      <article class="une-grande">
+        <div class="carte-photo"><Photo name={une.data.photo} sizes="(min-width: 900px) 640px, 100vw" /></div>
+        <h3><a href={`/actualites/${une.id}/`}>{une.data.title}</a></h3>
+        <p>{une.data.description}</p><p class="meta">{dateFr(une.data.date)}</p>
+      </article>
+      <div class="une-liste">{suite.slice(0, 3).map((e) => (
+        <article><h3><a href={`/actualites/${e.id}/`}>{e.data.title}</a></h3><p>{e.data.description}</p><p class="meta">{dateFr(e.data.date)}</p></article>
+      ))}</div>
+    </div>
+  </section>
+
+  <section class="fond-ecume"><div class="container bloc">
+    <div class="titre"><h2>Apprendre et progresser</h2><a href="/guides/">Tous les guides</a></div>
+    <div class="grille">{guides.map((e) => <Carte entry={e} />)}</div>
+  </div></section>
+
+  <section class="agenda"><div class="container bloc">
+    <div class="titre"><h2>Prochains rendez-vous</h2><a href="/calendrier/">Calendrier 2027</a></div>
+    <ol>{dates.map((d) => <li><strong>{plage(d)}</strong><span>{d.nom}</span><em>{d.lieu}</em></li>)}</ol>
+  </div></section>
+
+  <section class="container bloc">
+    <div class="titre"><h2>Bien s'équiper</h2><a href="/equipement/">Tous les conseils d'équipement</a></div>
+    <div class="grille">{equip.map((e) => <Carte entry={e} />)}</div>
+  </section>
+</Base>
