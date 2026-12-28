@@ -1,6 +1,6 @@
 # Natation.net
 
-Site d'information sur la natation (Astro, statique), hébergé sur Cloudflare Pages.
+Site d'information sur la natation (Astro, statique), hébergé sur Cloudflare Workers.
 
 - `src/content/actualites`, `guides`, `equipement` : un fichier Markdown = un article.
 - `src/data/calendrier.ts` : dates des compétitions.
@@ -15,6 +15,7 @@ Site d'information sur la natation (Astro, statique), hébergé sur Cloudflare P
 
 En-tête obligatoire : `title`, `short`, `description` (170 caractères max), `date`, `photo`. Facultatifs : `updated`, `produits`, `sources`, `sponsorise: true` pour un article payé.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-Framework Astro, commande `npm run build`, dossier `dist`. Node est fixé par `.nvmrc`.
+Site statique servi par le Worker `natation-net` (réglages dans `wrangler.jsonc`).
+Commande de build : `npm run build`. Commande de déploiement : `npx wrangler deploy`. Node est fixé par `.nvmrc`.
