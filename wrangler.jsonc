@@ -6,6 +6,8 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
+  // Requis pour les aperçus de branches (aucun réglage particulier).
+  "previews": {},
   "routes": [
     { "pattern": "natation.net", "custom_domain": true },
     { "pattern": "www.natation.net", "custom_domain": true }
