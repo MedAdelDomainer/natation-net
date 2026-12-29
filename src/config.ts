@@ -41,6 +41,11 @@ export function amazonSearch(query: string): string {
   return `https://www.amazon.fr/s?k=${encodeURIComponent(query).replace(/%20/g, '+')}&tag=${SITE.amazonTag}`;
 }
 
+/** Lien direct vers une fiche Amazon.fr (code ASIN de 10 caractères) avec le tag partenaire. */
+export function amazonProduct(asin: string): string {
+  return `https://www.amazon.fr/dp/${asin}?tag=${SITE.amazonTag}`;
+}
+
 export const DISCLOSURE =
   'En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.';
 

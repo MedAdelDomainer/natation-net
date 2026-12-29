@@ -11,7 +11,8 @@ const schema = z.object({
   photo: z.enum(['crawl', 'lignes', 'lunettes', 'dos', 'papillon', 'brasse', 'depart', 'cours', 'neoprene', 'montre', 'eaulibre', 'pause']),
   sponsorise: z.boolean().default(false),
   ordre: z.number().default(50),
-  produits: z.array(z.object({ nom: z.string(), note: z.string(), recherche: z.string() })).default([]),
+  // asin : facultatif, fiche précise choisie et fournie par Med Adel ; sinon le lien ouvre une recherche Amazon.
+  produits: z.array(z.object({ nom: z.string(), note: z.string(), recherche: z.string(), asin: z.string().regex(/^[A-Z0-9]{10}$/).optional() })).default([]),
   sources: z.array(z.object({ nom: z.string(), url: z.url() })).default([]),
 });
 const rubrique = (dir: string) =>
