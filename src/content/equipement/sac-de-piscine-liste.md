@@ -3,6 +3,7 @@ title: "Sac de piscine : la liste complète et les règles à connaître"
 short: "Que mettre dans son sac de piscine"
 description: "Maillot, bonnet, lunettes, cadenas : la liste du sac de piscine, et pourquoi le short est souvent interdit et le bonnet obligatoire."
 date: 2026-12-28
+updated: 2026-12-29
 photo: pause
 ordre: 4
 sources:
@@ -12,7 +13,8 @@ sources:
 produits:
   - { nom: "Sac de natation", note: "Avec un compartiment séparé pour les affaires mouillées", recherche: "sac de natation compartiment mouillé" }
   - { nom: "Serviette microfibre", note: "Compacte et rapide à sécher", recherche: "serviette microfibre piscine" }
-  - { nom: "Bonnet en silicone", note: "Plus durable que le latex", recherche: "bonnet de bain silicone adulte" }
+  - { nom: "Bonnets en silicone Amazon Basics, lot de 2", note: "Un pour le sac, un de secours. Coloris bleu, modèle unisexe", recherche: "bonnet de bain silicone adulte", asin: "B0H7JDQNZS" }
+  - { nom: "Bouchons d'oreilles Alpine WaterSafe", note: "Réutilisables, pour garder l'eau hors des oreilles", recherche: "bouchons d'oreilles natation", asin: "B0GQ4N3HZ4" }
   - { nom: "Cadenas à code", note: "Quand les casiers n'en ont pas", recherche: "cadenas à code casier piscine" }
 ---
 
@@ -36,6 +38,7 @@ Rien n'est plus agaçant que de rester au bord parce qu'il manque un bonnet. Voi
 - Gourde
 - Crème hydratante
 - Élastique à cheveux
+- Bouchons d'oreilles, si l'eau vous gêne. Après une otite, une opération ou en cas de tympan percé, demandez d'abord l'avis de votre médecin
 
 ## Pourquoi le short est souvent refusé
 

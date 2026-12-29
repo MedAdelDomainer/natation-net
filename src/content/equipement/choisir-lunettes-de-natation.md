@@ -3,9 +3,11 @@ title: "Lunettes de natation : comment choisir une paire qui ne fuit pas"
 short: "Choisir ses lunettes de natation"
 description: "Forme, joints, teinte, correction, anti-buée : les critères pour choisir ses lunettes de natation, et le test à faire avant d'acheter."
 date: 2026-12-28
+updated: 2026-12-29
 photo: lunettes
 ordre: 1
 produits:
+  - { nom: "Lunettes Arena avec traitement anti-buée", note: "Une grande marque de natation. Faites le test des 5 secondes à la réception", recherche: "lunettes de natation arena anti-buée", asin: "B0079JI4EY" }
   - { nom: "Lunettes d'entraînement", note: "Joints souples, pour nager régulièrement en piscine", recherche: "lunettes de natation adulte entraînement joint silicone" }
   - { nom: "Lunettes de compétition", note: "Profil bas, ajustement ferme", recherche: "lunettes de natation compétition arena speedo" }
   - { nom: "Masque de natation", note: "Champ large, pour la nage tranquille et l'eau libre", recherche: "masque de natation adulte eau libre" }
