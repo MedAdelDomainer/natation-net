@@ -10,6 +10,7 @@ sources:
   - { nom: "Royal Yachting Association, cold water shock", url: "https://www.rya.org.uk/water-safety/cold-water-shock-safety/cold-water-shock/" }
   - { nom: "Figaro Nautisme, les conseils de la SNSM pour les bains du Nouvel An", url: "https://figaronautisme.meteoconsult.fr/actus-nautisme-flash/2022-12-31/65588-bains-du-nouvel-an-les-sauveteurs-en-mer-appellent-a-la-vigilance" }
   - { nom: "Figaro Nautisme, bains d'hiver et risques (janvier 2026)", url: "https://figaronautisme.meteoconsult.fr/actus-nautisme-loisirs/2026-01-02/84416-bains-dhiver-une-pratique-en-plein-essor-des-risques-encore-trop-souvent-minimises" }
+  - { nom: "Figaro Nautisme, température de la Méditerranée en janvier", url: "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-05/84483-mer-mediterranee-quelle-temperature-de-leau-pour-ce-mois-de-janvier" }
   - { nom: "Pourquoi Docteur, bain du Nouvel An : les précautions à prendre", url: "https://www.pourquoidocteur.fr/Articles/Question-d-actu/53596-Bain-Nouvel-an-precautions-prendre" }
 ---
 
@@ -21,7 +22,7 @@ Un bain du Nouvel An se prépare : choisissez un événement encadré, entrez da
 
 Sous 15 °C, l'eau peut provoquer un choc thermique. Le souffle se coupe puis s'emballe, le cœur accélère et la tension monte brusquement. On peut alors avaler de l'eau, ou subir un trouble du rythme cardiaque, même en se croyant en bonne santé.
 
-Or, début janvier, la mer est en général bien en dessous de ce seuil sur nos côtes : autour de 8 °C dans le Nord et d'une dizaine de degrés sur l'Atlantique. La Méditerranée reste un peu plus douce, vers 15 °C.
+Or, début janvier, la mer est en général en dessous de ce seuil sur nos côtes : autour de 8 °C dans le Nord et d'une dizaine de degrés sur l'Atlantique. La Méditerranée est à peine plus douce, souvent entre 10 et 14 °C.
 
 Savoir bien nager ne protège pas de cette réaction. Le 27 décembre 2025, un homme est mort sur une plage du Finistère après une baignade dans une eau à 12 °C.
 
