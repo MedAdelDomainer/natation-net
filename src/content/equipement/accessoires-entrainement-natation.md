@@ -3,10 +3,11 @@ title: "Planche, pull-buoy, palmes, plaquettes : quels accessoires choisir ?"
 short: "Les accessoires d'entraînement"
 description: "À quoi servent planche, pull-buoy, palmes, plaquettes et tuba frontal, dans quel ordre les acheter et comment éviter les erreurs."
 date: 2026-12-28
+updated: 2026-12-29
 photo: dos
 ordre: 3
 produits:
-  - { nom: "Planche de natation", note: "Le premier achat utile pour travailler les jambes", recherche: "planche de natation adulte" }
+  - { nom: "Planche de natation Arena à double poignée", note: "En mousse, bords profilés. Le premier achat utile pour travailler les jambes", recherche: "planche de natation adulte", asin: "B0DFYT57DS" }
   - { nom: "Pull-buoy", note: "Se place entre les cuisses pour isoler les bras", recherche: "pull buoy natation adulte" }
   - { nom: "Palmes courtes", note: "Pour la position du corps et les éducatifs", recherche: "palmes courtes natation entraînement" }
   - { nom: "Plaquettes", note: "Petite taille pour commencer", recherche: "plaquettes de natation petite taille" }
@@ -27,7 +28,7 @@ Pour débuter, une planche suffit. Le pull-buoy vient ensuite. Les autres access
 
 ## La planche
 
-Tenez-la bras tendus, épaules relâchées. Si le bas du dos tire, mettez le visage dans l'eau et relevez-le seulement pour respirer.
+Tenez-la bras tendus, épaules relâchées. Si le bas du dos tire, mettez le visage dans l'eau et relevez-le seulement pour respirer. Pour un enfant, prenez un modèle à sa taille : voir nos [conseils selon l'âge](/guides/age-apprendre-a-nager-enfant/).
 
 ## Le pull-buoy
 
