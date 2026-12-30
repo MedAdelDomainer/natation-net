@@ -10,5 +10,13 @@
   "neoprene": { "id": 31238510, "alt": "Nageurs en combinaison qui entrent dans la mer", "pos": "50% 50%" },
   "montre": { "id": 36080208, "alt": "Bras d'un nageur de crawl portant une montre étanche", "pos": "50% 50%" },
   "eaulibre": { "id": 19748911, "alt": "Nageur en eau libre au soleil couchant", "pos": "50% 72%" },
-  "pause": { "id": 38642623, "alt": "Nageur accoudé au bord du bassin, lunettes sur le bonnet", "pos": "50% 40%" }
+  "pause": { "id": 38642623, "alt": "Nageur accoudé au bord du bassin, lunettes sur le bonnet", "pos": "50% 40%" },
+  "bonnet": { "id": 8688553, "alt": "Nageur avec un bonnet blanc et des lunettes dans l'eau", "pos": "50% 45%" },
+  "duo": { "id": 8028683, "alt": "Deux nageurs discutent au bord d'un bassin couvert", "pos": "50% 55%" },
+  "pieds": { "id": 31266649, "alt": "Pieds d'un nageur étirés à la surface de l'eau", "pos": "50% 50%" },
+  "froid": { "id": 20763344, "alt": "Femme dans une eau froide entourée de neige", "pos": "50% 72%" },
+  "ligne": { "id": 16516752, "alt": "Nageuse en brasse entre deux lignes d'eau", "pos": "50% 50%" },
+  "couloir": { "id": 8028321, "alt": "Couloir numéro 2 d'une piscine couverte", "pos": "50% 22%" },
+  "plot": { "id": 37778317, "alt": "Plot de départ face à un bassin de compétition couvert", "pos": "50% 58%" },
+  "bord": { "id": 6539737, "alt": "Nageur souriant au bord d'une piscine", "pos": "50% 48%" }
 }

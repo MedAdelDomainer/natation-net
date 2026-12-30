@@ -3,7 +3,7 @@ title: "Crampe en nageant : que faire dans l'eau et comment l'éviter"
 short: "Crampe en nageant : que faire"
 description: "Mollet, pied, cuisse : les bons gestes quand une crampe survient en piscine ou en eau libre, et les habitudes qui limitent le risque."
 date: 2026-12-30
-photo: dos
+photo: pieds
 ordre: 11
 sources:
   - { nom: "Manuel MSD, version grand public : crampes musculaires", url: "https://www.msdmanuals.com/fr/accueil/troubles-du-cerveau-de-la-moelle-épinière-et-des-nerfs/symptômes-des-maladies-du-cerveau-de-la-moelle-épinière-et-des-nerfs/crampes-musculaires" }

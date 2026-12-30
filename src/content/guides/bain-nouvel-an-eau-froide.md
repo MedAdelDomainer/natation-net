@@ -3,7 +3,7 @@ title: "Bain du Nouvel An : se baigner en eau froide sans se mettre en danger"
 short: "Bain du Nouvel An : les précautions"
 description: "Choc thermique, durée, entrée dans l'eau, réchauffement : les précautions à connaître avant un bain de mer le 1er janvier, et qui doit s'abstenir."
 date: 2026-12-29
-photo: neoprene
+photo: froid
 ordre: 10
 sources:
   - { nom: "RNLI, sauveteurs en mer britanniques : Float to Live", url: "https://rnli.org/float" }

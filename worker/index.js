@@ -1,8 +1,8 @@
-// Redirige www vers l'adresse principale et empêche l'indexation des adresses d'aperçu workers.dev.
+// Redirige www et http vers l'adresse principale et empêche l'indexation des adresses d'aperçu workers.dev.
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === 'www.natation.net') {
+    if (url.hostname === 'www.natation.net' || (url.hostname === 'natation.net' && url.protocol === 'http:')) {
       url.hostname = 'natation.net';
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);

@@ -19,3 +19,9 @@ En-tête obligatoire : `title`, `short`, `description` (170 caractères max), `d
 
 Site statique servi par le Worker `natation-net` (réglages dans `wrangler.jsonc`).
 Commande de build : `npm run build`. Commande de déploiement : `npx wrangler deploy`. Node est fixé par `.nvmrc`.
+
+## Règles pour les nouveaux articles
+
+- **Photo :** ne pas reprendre une photo déjà utilisée dans la même rubrique. Si aucune ne convient, en ajouter une de Pexels, après l'avoir regardée.
+- **Produits :** si un produit précis (champ `asin`) existe déjà dans un autre article et convient au sujet, le reprendre plutôt qu'un lien de recherche. Ne jamais inventer un `asin` : ils sont fournis par Med Adel.
+- **Accueil :** il affiche automatiquement les 3 guides et l'article d'équipement les plus récents, puis les essentiels (champ `ordre`).
