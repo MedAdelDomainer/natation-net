@@ -3,7 +3,7 @@ title: "Reprendre la natation après une longue pause : le plan sur 4 semaines"
 short: "Reprendre la natation après une pause"
 description: "Quelle distance pour la première séance, à quel rythme augmenter, quels signaux écouter : un plan de 4 semaines pour retrouver ses repères dans l'eau."
 date: 2026-12-29
-photo: pause
+photo: duo
 ordre: 9
 sources:
   - { nom: "PubMed, étude sur huit nageurs universitaires après environ cinq semaines d'arrêt", url: "https://pubmed.ncbi.nlm.nih.gov/22027854/" }

@@ -8,7 +8,7 @@ const schema = z.object({
   description: z.string().max(170),
   date: z.coerce.date(),
   updated: z.coerce.date().optional(),
-  photo: z.enum(['crawl', 'lignes', 'lunettes', 'dos', 'papillon', 'brasse', 'depart', 'cours', 'neoprene', 'montre', 'eaulibre', 'pause']),
+  photo: z.enum(['crawl', 'lignes', 'lunettes', 'dos', 'papillon', 'brasse', 'depart', 'cours', 'neoprene', 'montre', 'eaulibre', 'pause', 'bonnet', 'duo', 'pieds', 'froid', 'ligne', 'couloir', 'plot', 'bord']),
   sponsorise: z.boolean().default(false),
   ordre: z.number().default(50),
   // asin : facultatif, fiche précise choisie et fournie par Med Adel ; sinon le lien ouvre une recherche Amazon.

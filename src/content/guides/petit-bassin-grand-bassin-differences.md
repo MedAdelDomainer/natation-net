@@ -3,7 +3,7 @@ title: "Petit bassin ou grand bassin : ce qui change pour le nageur"
 short: "Petit bassin ou grand bassin"
 description: "Virages, temps, records, sensations : pourquoi nager en bassin de 25 m n'a rien à voir avec le 50 m, et comment comparer ses chronos."
 date: 2026-12-28
-photo: papillon
+photo: ligne
 ordre: 7
 ---
 

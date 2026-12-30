@@ -3,7 +3,7 @@ title: "Qualité de l'eau des piscines : ce qui change le 1er janvier 2027"
 short: "Eau des piscines : ce qui change en 2027"
 description: "Analyses confiées aux exploitants, contrôles inopinés des ARS, résultats affichés : la réforme des piscines expliquée aux nageurs."
 date: 2026-12-29
-photo: lignes
+photo: couloir
 ordre: 1
 sources:
   - { nom: "Arrêté du 23 juin 2026 relatif à la surveillance des eaux de piscine (Aida, Ineris)", url: "https://aida.ineris.fr/reglementation/arrete-230626-relatif-a-surveillance-eaux-piscine-pris-application-articles-1332-1" }

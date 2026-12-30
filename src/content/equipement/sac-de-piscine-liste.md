@@ -4,7 +4,7 @@ short: "Que mettre dans son sac de piscine"
 description: "Maillot, bonnet, lunettes, cadenas : la liste du sac de piscine, et pourquoi le short est souvent interdit et le bonnet obligatoire."
 date: 2026-12-28
 updated: 2026-12-29
-photo: pause
+photo: bord
 ordre: 4
 sources:
   - { nom: "Ministère de la Santé, eaux de piscines à usage collectif", url: "https://sante.gouv.fr/eaux-de-piscines-usage-collectif" }

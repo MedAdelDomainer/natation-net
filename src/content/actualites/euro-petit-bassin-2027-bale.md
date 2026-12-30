@@ -3,7 +3,7 @@ title: "Euro petit bassin 2027 : pas de compétition à Bâle, une autre ville c
 short: "Euro petit bassin 2027 : Bâle, c'est fini"
 description: "Faute de budget, les Championnats d'Europe en petit bassin 2027 n'auront pas lieu à Bâle. Ce que l'on sait, et ce que cela change pour les Bleus."
 date: 2026-12-30
-photo: depart
+photo: plot
 ordre: 1
 sources:
   - { nom: "German Aquatics / Swim+More, annonce du 28 décembre 2026 (en allemand)", url: "https://germanaquatics.de/endgueltig-kurzbahn-em-2027-kann-nicht-in-basel-stattfinden/" }

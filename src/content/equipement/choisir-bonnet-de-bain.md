@@ -3,14 +3,14 @@ title: "Bonnet de bain : silicone, latex ou tissu, lequel choisir ?"
 short: "Choisir son bonnet de bain"
 description: "Silicone, latex, tissu ou maille enduite : le bonnet de bain adapté à votre pratique, à vos cheveux et à votre tête, et comment le garder longtemps."
 date: 2026-12-30
-photo: lunettes
+photo: bonnet
 ordre: 5
 sources:
   - { nom: "Decathlon, comment choisir un bonnet de bain", url: "https://www.decathlon.ch/fr/c/htc/comment-choisir-un-bonnet-de-bain_e486be68-13cc-4c4c-9139-14f2c0dca41c" }
   - { nom: "Guide-Piscine, le bonnet de bain", url: "https://www.guide-piscine.fr/accessoires-du-nageur/bonnet-bain-natation-piscine-silicone-latex-tissu-maille-gaufre-436_A" }
   - { nom: "SwimOutlet, choisir un bonnet (en anglais)", url: "https://www.swimoutlet.com/blogs/guides/choosing-a-swim-cap" }
 produits:
-  - { nom: "Bonnet en silicone adulte", note: "Le choix polyvalent pour nager régulièrement", recherche: "bonnet de bain silicone adulte natation" }
+  - { nom: "Bonnets en silicone Amazon Basics, lot de 2", note: "Le choix polyvalent pour nager régulièrement. Coloris bleu, modèle unisexe", recherche: "bonnet de bain silicone adulte natation", asin: "B0H7JDQNZS" }
   - { nom: "Bonnet pour cheveux longs", note: "Volume supplémentaire à l'arrière", recherche: "bonnet de bain silicone cheveux longs" }
   - { nom: "Bonnet en maille enduite", note: "Un compromis entre confort et protection", recherche: "bonnet de bain tissu enduit silicone" }
   - { nom: "Bonnet en tissu", note: "Doux et facile à enfiler, pour le loisir", recherche: "bonnet de bain tissu polyester adulte" }
